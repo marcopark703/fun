@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>4401 버스 스마트 계산기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+  <style>
+    /* ─── 디자인 시스템 ─── */
+    :root {
+      --bg-color: #0f1325;
+      --card-bg: rgba(255, 255, 255, 0.1);
+      --card-border: rgba(255, 255, 255, 0.3);
+      /* 테두리 명도 강화 */
+      --primary: #4f87ff;
+      --primary-glow: rgba(79, 135, 255, 0.4);
+      --secondary: #7e57ff;
+      --text-main: #ffffff;
+      --text-dim: #94a3b8;
+      --accent: #00f2fe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-attachment: fixed;
+    }
+
+    /* 배경 애니메이션 */
+    .bg-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(79, 135, 255, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(126, 87, 255, 0.1) 0%, transparent 40%);
+      z-index: -1;
+    }
+
+    /* ─── Layout ─── */
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      padding: 40px 0 20px;
+      text-align: center;
+    }
+
+    .logo {
+      display: inline-block;
+      padding: 8px 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(to right, #fff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ─── Glass Card ─── */
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      /* 변수값 적용 */
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 20px;
+      /* 모바일에서도 확실히 구분되도록 그림자 강화 */
+      box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ─── Input Styles ─── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .input-box {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px;
+      color: #fff;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-glow);
+    }
+
+    /* ─── Button Groups ─── */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      flex: 1;
+      min-width: 80px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      padding: 12px 8px;
+      border-radius: 14px;
+      color: var(--text-dim);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    .chip-btn small {
+      display: block;
+      font-size: 10px;
+      opacity: 0.7;
+      margin-top: 2px;
+    }
+
+    /* ─── Special Input: Destination Time ─── */
+    .dest-time-input {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 8px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+    }
+
+    .dest-time-input input {
+      border: none;
+      background: transparent;
+      padding: 0;
+      width: 60px;
+      font-size: 24px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .dest-time-input span {
+      font-weight: 700;
+      color: var(--text-dim);
+    }
+
+    /* ─── Calculate Button ─── */
+    .calc-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      padding: 20px;
+      border-radius: 20px;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 8px 24px rgba(79, 135, 255, 0.3);
+      margin-top: 10px;
+    }
+
+    .calc-btn:active {
+      transform: scale(0.96);
+      opacity: 0.9;
+    }
+
+    /* ─── Result Section ─── */
+    #result-area {
+      display: none;
+      margin-top: 30px;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .main-result {
+      text-align: center;
+      padding: 30px 20px;
+      background: linear-gradient(145deg, rgba(79, 135, 255, 0.1), rgba(126, 87, 255, 0.05));
+      border-radius: 30px;
+      border: 1px solid var(--primary-glow);
+      margin-bottom: 20px;
+    }
+
+    .res-label {
+      font-size: 14px;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .res-time {
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .res-sub {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    /* ─── Timeline ─── */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--primary), var(--secondary), transparent);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -32px;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      background: var(--bg-color);
+      border: 3px solid var(--primary);
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+    .tl-time {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .tl-text {
+      font-size: 14px;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .tl-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 6px;
+      font-size: 11px;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    /* ─── Info Box ─── */
+    .info-box {
+      background: rgba(255, 180, 0, 0.05);
+      border: 1px solid rgba(255, 180, 0, 0.2);
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 13px;
+      color: #e0a000;
+      display: flex;
+      gap: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      color: #334155;
+      font-size: 12px;
+    }
+
+    /* Utility */
+    .mt-1 {
+      margin-top: 10px;
+    }
+
+    .mb-1 {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-glow"></div>
+
+  <div class="container">
+    <header>
+      <div class="logo">4401 EXPRESS</div>
+      <h1>언제 출발할까요?</h1>
+    </header>
+
+    <!-- 도착 기본 정보 -->
+    <div class="glass-card">
+      <div class="section-title"><i class="fas fa-calendar"></i> 도착 약속 시간</div>
+      <div class="grid-2">
+        <div class="input-box">
+          <label>날짜</label>
+          <input type="date" id="target-date" />
+        </div>
+        <div class="input-box">
+          <label>도착 시간</label>
+          <input type="time" id="target-time" value="09:00" />
+        </div>
+      </div>
+
+      <div class="section-title mt-1"><i class="fas fa-traffic-light"></i> 교통 상황 (버스 소요시간)</div>
+      <div class="btn-group" id="traffic-group">
+        <button class="chip-btn" data-ratio="1.2" onclick="setTraffic(this)">
+          막힘 <small>~100분</small>
+        </button>
+        <button class="chip-btn active" data-ratio="1.0" onclick="setTraffic(this)">
+          보통 <small>~80분</small>
+        </button>
+        <button class="chip-btn" data-ratio="0.85" onclick="setTraffic(this)">
+          원활 <small>~70분</small>
+        </button>
+      </div>
+    </div>
+
+    <!-- 여정 상세 설정 (해결책 핵심) -->
+    <div class="glass-card">
+      <div class="section-title"><i class="fas fa-bus"></i> 하차 정류장 선택</div>
+      <div class="btn-group mb-1" id="stop-group">
+        <button class="chip-btn active" data-offset="-10" onclick="setStop(this, '양재꽃시장')">
+          양재꽃시장 <small>강남 10분 전</small>
+        </button>
+        <button class="chip-btn" data-offset="-5" onclick="setStop(this, '양재역')">
+          양재역 <small>강남 5분 전</small>
+        </button>
+        <button class="chip-btn" data-offset="0" onclick="setStop(this, '강남역')">
+          강남역 <small>기준점</small>
+        </button>
+      </div>
+
+      <div class="section-title mt-1"><i class="fas fa-walking"></i> 정류장 ↔ 최종 목적지</div>
+      <label>내린 곳에서 목적지까지 얼마나 더 가나요? (네이버 지도 기준)</label>
+      <div style="display: flex; gap: 8px; align-items: stretch; margin-bottom: 12px;">
+        <div class="dest-time-input" style="flex: 1;">
+          <i class="fas fa-clock" style="color: var(--primary)"></i>
+          <input type="number" id="extra-time" value="15" />
+          <span>분 소요</span>
+        </div>
+        <button class="chip-btn" onclick="openNaverMap()"
+          style="flex: 0 0 auto; background: #03c75a; color: white; border: none; padding: 0 16px; display: flex; align-items: center; gap: 6px;">
+          <i class="fas fa-map-marked-alt"></i> 지도 확인
+        </button>
+      </div>
+      <div class="btn-group">
+        <button class="chip-btn" onclick="addExtra(5)">+5분</button>
+        <button class="chip-btn" onclick="addExtra(10)">+10분</button>
+        <button class="chip-btn" onclick="addExtra(20)">+20분</button>
+        <button class="chip-btn" onclick="setExtra(0)">리셋</button>
+      </div>
+
+      <div class="info-box mt-1">
+        <i class="fas fa-info-circle"></i>
+        <div>
+          <strong>Tip:</strong> [지도 확인]을 누르면 <strong><span id="current-stop-name">양재꽃시장</span></strong>에서 출발하는 길찾기가
+          열립니다.
+        </div>
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="calculate()">
+      <i class="fas fa-wand-magic-sparkles"></i> 출발 시간 확인하기
+    </button>
+
+    <!-- 결과 영역 -->
+    <div id="result-area">
+      <div class="main-result">
+        <div class="res-label">권장 집 출발 시간</div>
+        <div class="res-time" id="res-home-time">07:20</div>
+        <div class="res-sub">한경대에서 <span id="res-bus-time" style="color:var(--primary); font-weight:700;">07:40</span>
+          버스 탑승</div>
+      </div>
+
+      <div class="glass-card">
+        <div class="section-title">예상 이동 타임라인</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time" id="tl-home">07:20</div>
+            <div class="tl-text">🏠 집에서 출발 (자차/도보)</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time" id="tl-bus">07:40</div>
+            <div class="tl-text">🚌 한경대 4401번 탑승</div>
+            <div class="tl-tag" id="tl-bus-type">평일 시간표 적용</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time" id="tl-stop">08:45</div>
+            <div class="tl-text">📍 <span id="tl-stop-name">양재꽃시장</span> 하차</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="border-color: var(--accent)"></div>
+            <div class="tl-time" id="tl-dest" style="color: var(--accent)">09:00</div>
+            <div class="tl-text">🏁 최종 목적지 도착 완료</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      &copy; 4401 BUS HELPER v2.0 <br>
+      본 계산기는 시간표 기반 역산 알고리즘을 사용합니다.
+    </footer>
+  </div>
+
+  <script>
+    // ─── 데이터 ───
+    const SCHEDULE = {
+      weekday: ["05:00", "05:20", "05:40", "06:00", "06:20", "06:40", "07:00", "07:20", "07:40", "08:00", "08:20", "08:40", "09:00", "09:20", "09:40", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:20", "13:40", "14:00", "14:20", "14:40", "15:00", "15:20", "15:40", "16:00", "16:20", "16:40", "17:00", "17:20", "17:40", "18:00", "18:20", "18:40", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30"],
+      saturday: ["05:00", "05:30", "06:00", "06:30", "07:00", "07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30"],
+      sunday: ["05:30", "06:00", "06:30", "07:00", "07:40", "08:20", "09:00", "09:40", "10:20", "11:00", "11:40", "12:20", "13:00", "13:40", "14:20", "15:00", "15:40", "16:20", "17:00", "17:40", "18:20", "19:00", "19:40", "20:20", "21:00", "21:30", "22:00", "22:30"]
+    };
+
+    const NAVER_MAP_STOPS = {
+      "양재꽃시장": "양재꽃시장.시민의숲(중)",
+      "양재역": "양재역.서초문화예술회관(중)",
+      "강남역": "강남역.강남역사거리(중)"
+    };
+
+    let trafficRatio = 1.0;
+    let stopOffset = -10;
+    let stopName = "양재꽃시장";
+    const baseBusDuration = 80; // 한경대 -> 강남역 기준 기본 시간
+
+    // ─── 초기화 ───
+    window.onload = () => {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('target-date').value = today;
+
+      // 로컬 스토리지 복구
+      const savedStop = localStorage.getItem('4401_stop');
+      if (savedStop) {
+        const btn = Array.from(document.querySelectorAll('#stop-group .chip-btn')).find(b => b.textContent.includes(savedStop));
+        if (btn) btn.click();
+      }
+    };
+
+    // ─── 제어 함수 ───
+    function setTraffic(btn) {
+      document.querySelectorAll('#traffic-group .chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      trafficRatio = parseFloat(btn.dataset.ratio);
+    }
+
+    function setStop(btn, name) {
+      document.querySelectorAll('#stop-group .chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      stopOffset = parseInt(btn.dataset.offset);
+      stopName = name;
+      document.getElementById('current-stop-name').textContent = name;
+      localStorage.setItem('4401_stop', name);
+    }
+
+    function addExtra(min) {
+      const el = document.getElementById('extra-time');
+      el.value = parseInt(el.value) + min;
+    }
+    function setExtra(min) { document.getElementById('extra-time').value = min; }
+
+    function openNaverMap() {
+      const startNode = NAVER_MAP_STOPS[stopName] || stopName;
+      const url = `https://m.map.naver.com/route.nhn?sname=${encodeURIComponent(startNode)}&menu=route`;
+      window.open(url, '_blank');
+    }
+
+    // ─── 계산 로직 ───
+    function timeToMin(t) { const [h, m] = t.split(':').map(Number); return h * 60 + m; }
+    function minToTime(m) {
+      if (m < 0) m += 1440;
+      const h = Math.floor(m / 60) % 24;
+      const mm = m % 60;
+      return `${String(h).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+    }
+
+    function calculate() {
+      const dateVal = document.getElementById('target-date').value;
+      const timeVal = document.getElementById('target-time').value;
+      const extraMin = parseInt(document.getElementById('extra-time').value) || 0;
+      const homeToStop = 15;
+
+      if (!dateVal || !timeVal) return alert("날짜와 시간을 입력해 주세요.");
+
+      const targetMin = timeToMin(timeVal);
+      const day = new Date(dateVal).getDay();
+      const dayType = (day === 0) ? 'sunday' : (day === 6) ? 'saturday' : 'weekday';
+      const schedule = SCHEDULE[dayType];
+
+      const actualBusDuration = Math.round((baseBusDuration * trafficRatio) + stopOffset);
+      const busDeadline = targetMin - extraMin - actualBusDuration;
+
+      const possibleBuses = schedule.filter(t => timeToMin(t) <= busDeadline - 5);
+      if (possibleBuses.length === 0) return alert("해당 시간에 도착할 수 있는 버스가 없습니다.");
+
+      const selectedBus = possibleBuses[possibleBuses.length - 1];
+      const busStartMin = timeToMin(selectedBus);
+      const stopArriveMin = busStartMin + actualBusDuration;
+      const homeStartMin = busStartMin - homeToStop;
+
+      document.getElementById('res-home-time').textContent = minToTime(homeStartMin);
+      document.getElementById('res-bus-time').textContent = selectedBus;
+
+      document.getElementById('tl-home').textContent = minToTime(homeStartMin);
+      document.getElementById('tl-bus').textContent = selectedBus;
+      document.getElementById('tl-bus-type').textContent = (dayType === 'weekday' ? '평일' : dayType === 'saturday' ? '토요일' : '일요일/공휴일') + ' 시간표 적용';
+      document.getElementById('tl-stop').textContent = minToTime(stopArriveMin);
+      document.getElementById('tl-stop-name').textContent = stopName;
+      document.getElementById('tl-dest').textContent = minToTime(stopArriveMin + extraMin);
+
+      document.getElementById('result-area').style.display = 'block';
+      window.scrollTo({ top: document.getElementById('result-area').offsetTop - 20, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+
+</html>
