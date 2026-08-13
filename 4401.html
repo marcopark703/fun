@@ -377,7 +377,28 @@
     .naver-btn:hover {
         background: #02b350 !important;
     }
-  </style>
+  /* Dark mode – keep original light palette */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-main: #FFFFFF;               /* same as light */
+      --bg-secondary: #F5F5F7;          /* same as light */
+      --text-primary: #1D1D1F;          /* same as light */
+      --text-secondary: #86868B;        /* same as light */
+      --accent-blue: #0071E3;            /* same as light */
+      --accent-green: #34C759;           /* same as light */
+      --border-color: rgba(0, 0, 0, 0.1); /* same as light */
+      --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
+    }
+    body { background: var(--bg-secondary); color: var(--text-primary); }
+    .info-box { background: #F5F5F7; }
+  }
+
+  @media (max-width: 480px) {
+    .container { padding: 16px 12px; }
+    .grid-2 { grid-template-columns: 1fr; gap: 12px; }
+  }
+</style>
 </head>
 
 <body>
@@ -607,7 +628,19 @@
       document.getElementById('result-area').style.display = 'block';
       window.scrollTo({ top: document.getElementById('result-area').offsetTop - 20, behavior: 'smooth' });
     }
-  </script>
+  function openNaverMap() {
+    const url = `nmap://map?name=${encodeURIComponent(stopName)}&lat=37.4979502&lng=127.0276368`;
+    // Attempt to open Naver Map app; fallback to web URL after delay
+    const fallback = `https://map.naver.com/v5/search/${encodeURIComponent(stopName)}`;
+    const start = Date.now();
+    window.location.href = url;
+    setTimeout(() => {
+        if (Date.now() - start < 2000) {
+            window.open(fallback, '_blank');
+        }
+    }, 1500);
+}
+</script>
 
 </body>
 
