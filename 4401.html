@@ -628,18 +628,10 @@
       document.getElementById('result-area').style.display = 'block';
       window.scrollTo({ top: document.getElementById('result-area').offsetTop - 20, behavior: 'smooth' });
     }
-  function openNaverMap() {
-    const url = `nmap://map?name=${encodeURIComponent(stopName)}&lat=37.4979502&lng=127.0276368`;
-    // Attempt to open Naver Map app; fallback to web URL after delay
-    const fallback = `https://map.naver.com/v5/search/${encodeURIComponent(stopName)}`;
-    const start = Date.now();
-    window.location.href = url;
-    setTimeout(() => {
-        if (Date.now() - start < 2000) {
-            window.open(fallback, '_blank');
-        }
-    }, 1500);
-}
+   function openNaverMap() {
+     const url = `https://map.naver.com/v5/search/${encodeURIComponent(stopName)}%20출발`;
+     window.open(url, '_blank');
+   }
 </script>
 
 </body>
