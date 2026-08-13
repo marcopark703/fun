@@ -10,18 +10,23 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
   <style>
-    /* ─── 디자인 시스템 ─── */
+    /* ─── 디자인 시스템 (Toss + Apple) ─── */
     :root {
-      --bg-color: #0f1325;
-      --card-bg: rgba(255, 255, 255, 0.1);
-      --card-border: rgba(255, 255, 255, 0.3);
-      /* 테두리 명도 강화 */
-      --primary: #4f87ff;
-      --primary-glow: rgba(79, 135, 255, 0.4);
-      --secondary: #7e57ff;
-      --text-main: #ffffff;
-      --text-dim: #94a3b8;
-      --accent: #00f2fe;
+      /* Apple Color Palette */
+      --bg-main: #FFFFFF;
+      --bg-secondary: #F5F5F7;
+      --text-primary: #1D1D1F;
+      --text-secondary: #86868B;
+      --accent-blue: #0071E3;
+      --accent-green: #34C759;
+      --border-color: rgba(0, 0, 0, 0.1);
+      --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
+      
+      /* Toss Typography */
+      --font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', sans-serif;
+      --base-font-size: 17px;
+      --line-height-body: 1.65;
     }
 
     * {
@@ -32,94 +37,77 @@
     }
 
     body {
-      font-family: 'Pretendard', sans-serif;
-      background: var(--bg-color);
-      color: var(--text-main);
-      line-height: 1.6;
+      font-family: var(--font-family);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      line-height: var(--line-height-body);
+      font-size: var(--base-font-size);
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      background-attachment: fixed;
-    }
-
-    /* 배경 애니메이션 */
-    .bg-glow {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background:
-        radial-gradient(circle at 10% 20%, rgba(79, 135, 255, 0.1) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(126, 87, 255, 0.1) 0%, transparent 40%);
-      z-index: -1;
     }
 
     /* ─── Layout ─── */
     .container {
       max-width: 500px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 24px 16px;
     }
 
     header {
-      padding: 40px 0 20px;
+      padding: 32px 0 24px;
       text-align: center;
     }
 
     .logo {
       display: inline-block;
-      padding: 8px 16px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
+      padding: 6px 16px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: 999px; /* Fully rounded badge */
       font-size: 14px;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--accent-blue);
       margin-bottom: 16px;
-      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-soft);
     }
 
     h1 {
       font-size: 32px;
       font-weight: 800;
-      letter-spacing: -1px;
-      background: linear-gradient(to right, #fff, #94a3b8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
     }
 
-    /* ─── Glass Card ─── */
+    /* ─── Premium Card ─── */
     .glass-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      /* 변수값 적용 */
-      backdrop-filter: blur(25px);
-      -webkit-backdrop-filter: blur(25px);
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
       border-radius: 24px;
       padding: 24px;
-      margin-bottom: 20px;
-      /* 모바일에서도 확실히 구분되도록 그림자 강화 */
-      box-shadow:
-        0 10px 40px rgba(0, 0, 0, 0.6),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
     }
 
     .section-title {
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 700;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 1px;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
       margin-bottom: 16px;
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+    
+    .section-title i {
+      color: var(--accent-blue);
     }
 
     /* ─── Input Styles ─── */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 16px;
     }
 
     .input-box {
@@ -128,28 +116,30 @@
 
     label {
       display: block;
-      font-size: 12px;
-      color: var(--text-dim);
-      margin-bottom: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
       font-weight: 600;
     }
 
-    input {
+    input[type="date"], input[type="time"] {
       width: 100%;
-      background: rgba(0, 0, 0, 0.2);
-      border: 1px solid var(--card-border);
+      background: var(--bg-secondary);
+      border: 1px solid transparent;
       border-radius: 12px;
-      padding: 14px;
-      color: #fff;
+      padding: 14px 16px;
+      color: var(--text-primary);
       font-size: 16px;
+      font-weight: 600;
       font-family: inherit;
       outline: none;
-      transition: all 0.3s;
+      transition: all 0.2s ease;
     }
 
     input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px var(--primary-glow);
+      background: var(--bg-main);
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
     }
 
     /* ─── Button Groups ─── */
@@ -162,30 +152,33 @@
     .chip-btn {
       flex: 1;
       min-width: 80px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--card-border);
-      padding: 12px 8px;
-      border-radius: 14px;
-      color: var(--text-dim);
-      font-size: 13px;
+      background: var(--bg-secondary);
+      border: 1px solid transparent;
+      padding: 14px 8px;
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
       text-align: center;
+    }
+    
+    .chip-btn:hover {
+        background: #E8E8ED;
     }
 
     .chip-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 12px var(--primary-glow);
+      background: var(--text-primary);
+      color: var(--bg-main);
     }
 
     .chip-btn small {
       display: block;
-      font-size: 10px;
-      opacity: 0.7;
-      margin-top: 2px;
+      font-size: 11px;
+      opacity: 0.8;
+      margin-top: 4px;
+      font-weight: 400;
     }
 
     /* ─── Special Input: Destination Time ─── */
@@ -193,10 +186,10 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      background: rgba(0, 0, 0, 0.2);
+      background: var(--bg-secondary);
       padding: 8px 16px;
-      border-radius: 16px;
-      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      border: 1px solid transparent;
     }
 
     .dest-time-input input {
@@ -207,170 +200,192 @@
       font-size: 24px;
       font-weight: 800;
       text-align: center;
+      color: var(--accent-blue);
+      outline: none;
     }
 
     .dest-time-input span {
-      font-weight: 700;
-      color: var(--text-dim);
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
     /* ─── Calculate Button ─── */
     .calc-btn {
       width: 100%;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      background: var(--accent-blue);
       border: none;
       padding: 20px;
-      border-radius: 20px;
+      border-radius: 16px;
       color: #fff;
       font-size: 18px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.3s;
-      box-shadow: 0 8px 24px rgba(79, 135, 255, 0.3);
-      margin-top: 10px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 8px 24px rgba(0, 113, 227, 0.25);
+      margin-top: 16px;
     }
 
     .calc-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.98);
       opacity: 0.9;
     }
 
     /* ─── Result Section ─── */
     #result-area {
       display: none;
-      margin-top: 30px;
-      animation: fadeInUp 0.6s ease;
+      margin-top: 32px;
+      animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .main-result {
       text-align: center;
-      padding: 30px 20px;
-      background: linear-gradient(145deg, rgba(79, 135, 255, 0.1), rgba(126, 87, 255, 0.05));
-      border-radius: 30px;
-      border: 1px solid var(--primary-glow);
-      margin-bottom: 20px;
+      padding: 40px 20px;
+      background: var(--bg-main);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+      border: 2px solid var(--accent-blue);
     }
 
     .res-label {
-      font-size: 14px;
-      color: var(--primary);
+      font-size: 15px;
+      color: var(--accent-blue);
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
 
     .res-time {
-      font-size: 48px;
-      font-weight: 900;
-      letter-spacing: -2px;
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
       line-height: 1;
-      margin-bottom: 4px;
+      margin-bottom: 12px;
+      color: var(--text-primary);
     }
 
     .res-sub {
-      font-size: 13px;
-      color: var(--text-dim);
+      font-size: 15px;
+      color: var(--text-secondary);
+      font-weight: 500;
     }
 
     /* ─── Timeline ─── */
     .timeline {
       position: relative;
-      padding-left: 32px;
+      padding-left: 28px;
+      margin-top: 24px;
     }
 
     .timeline::before {
       content: '';
       position: absolute;
       left: 7px;
-      top: 0;
-      bottom: 0;
+      top: 8px;
+      bottom: 8px;
       width: 2px;
-      background: linear-gradient(to bottom, var(--primary), var(--secondary), transparent);
+      background: var(--border-color);
     }
 
     .tl-item {
       position: relative;
-      margin-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    
+    .tl-item:last-child {
+        margin-bottom: 0;
     }
 
     .tl-dot {
       position: absolute;
-      left: -32px;
-      top: 4px;
+      left: -28px;
+      top: 6px;
       width: 16px;
       height: 16px;
-      background: var(--bg-color);
-      border: 3px solid var(--primary);
+      background: var(--bg-main);
+      border: 3px solid var(--text-secondary);
       border-radius: 50%;
       z-index: 2;
     }
+    
+    .tl-item:nth-child(2) .tl-dot {
+        border-color: var(--accent-blue);
+    }
+
+    .tl-item:last-child .tl-dot {
+        border-color: var(--accent-green);
+    }
 
     .tl-time {
-      font-size: 18px;
-      font-weight: 800;
-      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
     }
 
     .tl-text {
-      font-size: 14px;
-      color: var(--text-dim);
+      font-size: 15px;
+      color: var(--text-secondary);
       font-weight: 500;
     }
 
     .tl-tag {
       display: inline-block;
-      padding: 2px 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 6px;
-      font-size: 11px;
-      color: var(--primary);
-      margin-top: 4px;
+      padding: 4px 10px;
+      background: var(--bg-secondary);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 8px;
     }
 
     /* ─── Info Box ─── */
     .info-box {
-      background: rgba(255, 180, 0, 0.05);
-      border: 1px solid rgba(255, 180, 0, 0.2);
+      background: #F5F5F7;
       border-radius: 16px;
       padding: 16px;
-      font-size: 13px;
-      color: #e0a000;
+      font-size: 14px;
+      color: var(--text-secondary);
       display: flex;
       gap: 12px;
+      align-items: flex-start;
+    }
+    
+    .info-box i {
+        color: var(--accent-blue);
+        margin-top: 3px;
     }
 
     footer {
       text-align: center;
       padding: 40px 0;
-      color: #334155;
-      font-size: 12px;
+      color: var(--text-secondary);
+      font-size: 13px;
     }
 
     /* Utility */
-    .mt-1 {
-      margin-top: 10px;
+    .mt-1 { margin-top: 24px; }
+    .mb-1 { margin-bottom: 16px; }
+    
+    /* Naver Map Button Override */
+    .naver-btn {
+        background: #03c75a !important;
+        color: white !important;
+        border-radius: 12px !important;
+        font-weight: 600 !important;
     }
-
-    .mb-1 {
-      margin-bottom: 10px;
+    .naver-btn:hover {
+        background: #02b350 !important;
     }
   </style>
 </head>
 
 <body>
-
-  <div class="bg-glow"></div>
 
   <div class="container">
     <header>
@@ -406,7 +421,7 @@
       </div>
     </div>
 
-    <!-- 여정 상세 설정 (해결책 핵심) -->
+    <!-- 여정 상세 설정 -->
     <div class="glass-card">
       <div class="section-title"><i class="fas fa-bus"></i> 하차 정류장 선택</div>
       <div class="btn-group mb-1" id="stop-group">
@@ -423,14 +438,14 @@
 
       <div class="section-title mt-1"><i class="fas fa-walking"></i> 정류장 ↔ 최종 목적지</div>
       <label>내린 곳에서 목적지까지 얼마나 더 가나요? (네이버 지도 기준)</label>
-      <div style="display: flex; gap: 8px; align-items: stretch; margin-bottom: 12px;">
+      <div style="display: flex; gap: 8px; align-items: stretch; margin-bottom: 16px;">
         <div class="dest-time-input" style="flex: 1;">
-          <i class="fas fa-clock" style="color: var(--primary)"></i>
+          <i class="fas fa-clock" style="color: var(--accent-blue)"></i>
           <input type="number" id="extra-time" value="15" />
           <span>분 소요</span>
         </div>
-        <button class="chip-btn" onclick="openNaverMap()"
-          style="flex: 0 0 auto; background: #03c75a; color: white; border: none; padding: 0 16px; display: flex; align-items: center; gap: 6px;">
+        <button class="chip-btn naver-btn" onclick="openNaverMap()"
+          style="flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 0 20px;">
           <i class="fas fa-map-marked-alt"></i> 지도 확인
         </button>
       </div>
@@ -444,14 +459,13 @@
       <div class="info-box mt-1">
         <i class="fas fa-info-circle"></i>
         <div>
-          <strong>Tip:</strong> [지도 확인]을 누르면 <strong><span id="current-stop-name">양재꽃시장</span></strong>에서 출발하는 길찾기가
-          열립니다.
+          <strong>Tip:</strong> [지도 확인]을 누르면 <strong><span id="current-stop-name">양재꽃시장</span></strong>에서 출발하는 길찾기가 열립니다.
         </div>
       </div>
     </div>
 
     <button class="calc-btn" onclick="calculate()">
-      <i class="fas fa-wand-magic-sparkles"></i> 출발 시간 확인하기
+      출발 시간 확인하기
     </button>
 
     <!-- 결과 영역 -->
@@ -459,8 +473,7 @@
       <div class="main-result">
         <div class="res-label">권장 집 출발 시간</div>
         <div class="res-time" id="res-home-time">07:20</div>
-        <div class="res-sub">한경대에서 <span id="res-bus-time" style="color:var(--primary); font-weight:700;">07:40</span>
-          버스 탑승</div>
+        <div class="res-sub">한경대에서 <span id="res-bus-time" style="color:var(--accent-blue); font-weight:700;">07:40</span> 버스 탑승</div>
       </div>
 
       <div class="glass-card">
@@ -483,8 +496,8 @@
             <div class="tl-text">📍 <span id="tl-stop-name">양재꽃시장</span> 하차</div>
           </div>
           <div class="tl-item">
-            <div class="tl-dot" style="border-color: var(--accent)"></div>
-            <div class="tl-time" id="tl-dest" style="color: var(--accent)">09:00</div>
+            <div class="tl-dot"></div>
+            <div class="tl-time" id="tl-dest" style="color: var(--accent-green)">09:00</div>
             <div class="tl-text">🏁 최종 목적지 도착 완료</div>
           </div>
         </div>
@@ -553,7 +566,7 @@
 
     function openNaverMap() {
       const startNode = NAVER_MAP_STOPS[stopName] || stopName;
-      const url = `https://m.map.naver.com/route.nhn?sname=${encodeURIComponent(startNode)}&menu=route`;
+      const url = `https://map.naver.com/index.nhn?menu=route&stext=${encodeURIComponent(startNode)}`;
       window.open(url, '_blank');
     }
 
