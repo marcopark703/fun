@@ -373,12 +373,7 @@
     .mb-1 { margin-bottom: 16px; }
     
     /* Naver Map Button Override */
-    .naver-btn {
-        background: #03c75a !important;
-        color: white !important;
-        border-radius: 12px !important;
-        font-weight: 600 !important;
-    }
+    
     .naver-btn:hover {
         background: #02b350 !important;
     }
@@ -564,11 +559,7 @@
     }
     function setExtra(min) { document.getElementById('extra-time').value = min; }
 
-    function openNaverMap() {
-      const startNode = NAVER_MAP_STOPS[stopName] || stopName;
-      const url = `https://map.naver.com/index.nhn?menu=route&stext=${encodeURIComponent(startNode)}`;
-      window.open(url, '_blank');
-    }
+
 
     // ─── 계산 로직 ───
     function timeToMin(t) { const [h, m] = t.split(':').map(Number); return h * 60 + m; }
